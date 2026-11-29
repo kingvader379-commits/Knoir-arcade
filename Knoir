@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>North Side Presents — Join</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#000;--fg:#f5f5f5;--mut:#7d7d7d;--line:#2a2a2a;--card:#0b0b0b;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{margin:0;padding:0;box-sizing:inherit}
+body{background:var(--bg);color:var(--fg);font-family:'Space Mono',monospace;min-height:100vh;overflow-x:hidden}
+.grain{position:fixed;inset:-50%;z-index:60;pointer-events:none;opacity:.09;animation:grain 1s steps(6) infinite;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-4%,3%)}40%{transform:translate(3%,-5%)}60%{transform:translate(-5%,-2%)}80%{transform:translate(4%,4%)}100%{transform:translate(0,0)}}
+.glow{position:fixed;width:60vmax;height:60vmax;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.12),transparent 65%);top:-25vmax;left:50%;margin-left:-30vmax;pointer-events:none;animation:breathe 7s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.2);opacity:.6}}
+.wrap{max-width:640px;margin:0 auto;padding:0 18px 70px;position:relative;z-index:1}
+.hero{text-align:center;padding:56px 0 22px}
+.presents{font-size:12px;letter-spacing:.6em;color:var(--mut);animation:fade 1s .2s both}
+h1{font-family:'Anton',sans-serif;font-weight:400;font-size:clamp(64px,22vw,150px);line-height:.92;letter-spacing:2px;text-transform:uppercase;padding:6px 0}
+h1 .ln{display:block;overflow:hidden}
+h1 .ch{display:inline-block;transform:translateY(110%);animation:rise .8s cubic-bezier(.2,.9,.2,1) forwards}
+h1 .ln.out .ch{color:transparent;-webkit-text-stroke:2px var(--fg)}
+@keyframes rise{to{transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.tag{margin-top:14px;font-size:12px;letter-spacing:.35em;animation:fade 1s 1.3s both}
+.tag b{display:inline-block;background:var(--fg);color:#000;padding:3px 10px}
+.ticker{border-block:1px solid var(--line);overflow:hidden;white-space:nowrap;margin:18px -18px 0;padding:12px 0;background:var(--card)}
+.ticker div{display:inline-block;animation:scroll 22s linear infinite;font-family:'Anton',sans-serif;letter-spacing:3px;font-size:18px}
+.ticker span{margin:0 22px}.ticker span:nth-child(even){color:transparent;-webkit-text-stroke:1px var(--fg)}
+@keyframes scroll{to{transform:translateX(-50%)}}
+.card{margin-top:26px;border:1px solid var(--line);background:var(--card);padding:22px;animation:enter .7s 1.5s cubic-bezier(.2,.9,.2,1) both}
+@keyframes enter{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+h2{font-family:'Anton',sans-serif;font-weight:400;font-size:clamp(32px,8vw,48px);letter-spacing:2px;text-transform:uppercase;margin-bottom:6px}
+.sub{font-size:11px;color:var(--mut);letter-spacing:.12em;line-height:1.7;margin-bottom:18px}
+label.f{display:block;font-size:10px;letter-spacing:.25em;color:var(--mut);margin:14px 0 6px}
+input{width:100%;padding:15px 16px;background:#050505;border:1px solid var(--line);color:var(--fg);font:700 16px 'Space Mono',monospace;outline:none;transition:.25s}
+input:focus{border-color:var(--fg);box-shadow:0 0 0 4px rgba(255,255,255,.08)}
+input.bad{animation:shake .4s;border-color:var(--fg)}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.pick{display:flex;gap:12px;align-items:center}
+.pick img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid var(--fg);flex:none}
+.pick .btn{margin-top:0;flex:1;padding:14px}
+.rand{display:flex;align-items:center;gap:10px}.rand b{font-family:'Anton',sans-serif;font-size:26px}
+.btn{display:block;width:100%;text-align:center;text-decoration:none;font:700 12px 'Space Mono',monospace;letter-spacing:.15em;padding:17px 22px;background:var(--fg);color:#000;border:1px solid var(--fg);cursor:pointer;position:relative;overflow:hidden;transition:.25s;margin-top:20px}
+.btn::after{content:"";position:absolute;inset:0;background:#000;transform:translateY(101%);transition:transform .3s}
+.btn:hover::after{transform:none}.btn:hover{color:var(--fg)}.btn:active{transform:scale(.97)}
+.btn.ghost{background:transparent;color:var(--fg);border-color:var(--line);margin-top:10px}
+.btn.ghost::after{background:var(--fg)}.btn.ghost:hover{color:#000}
+.msg{margin-top:14px;font-size:11px;letter-spacing:.1em;color:var(--mut);min-height:16px;line-height:1.6}
+.steps{margin-top:26px;display:grid;gap:10px}
+.st{display:flex;gap:14px;align-items:center;border:1px solid var(--line);padding:14px;font-size:12px;letter-spacing:.06em;animation:enter .6s both}
+.st b{font-family:'Anton',sans-serif;font-size:34px;color:transparent;-webkit-text-stroke:1px var(--mut);line-height:1}
+footer{text-align:center;margin-top:40px;font-size:10px;letter-spacing:.4em;color:var(--mut)}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important}}
+</style>
+</head>
+<body>
+<div class="grain"></div><div class="glow"></div>
+<div class="wrap">
+  <div class="hero">
+    <div class="presents">— PRESENTS —</div>
+    <h1 id="title"></h1>
+    <div class="tag"><b>ARCADE TOURNAMENT</b></div>
+    <div class="ticker"><div id="tk"></div></div>
+  </div>
+
+  <div class="card">
+    <h2>Join The Arena</h2>
+    <p class="sub">ENTER YOUR GAMERTAG AND HOW MUCH YOU'RE BETTING. WE'LL SEND IT TO THE ORGANISER ON WHATSAPP.</p>
+    <label class="f" for="tag">GAMERTAG</label>
+    <input id="tag" type="text" maxlength="24" placeholder="Enter your gamertag..." autocomplete="off">
+    <label class="f" for="bet">YOUR BET (RANDS)</label>
+    <div class="rand"><b>R</b><input id="bet" type="number" min="1" inputmode="numeric" placeholder="e.g. 50"></div>
+    <label class="f">YOUR PICTURE (OPTIONAL)</label>
+    <div class="pick"><img id="prev" alt="" hidden><label class="btn ghost" id="pbtn">+ ADD PICTURE<input type="file" id="pic" accept="image/*" hidden></label></div>
+    <a class="btn" id="wa" href="#" target="_blank" rel="noopener">SEND ON WHATSAPP</a>
+    <button class="btn ghost" id="cp" type="button">COPY MESSAGE INSTEAD</button>
+    <div class="msg" id="msg"></div>
+  </div>
+
+  <div class="steps">
+    <div class="st" style="animation-delay:1.8s"><b>01</b>TYPE YOUR GAMERTAG AND BET</div>
+    <div class="st" style="animation-delay:1.95s"><b>02</b>TAP SEND — WHATSAPP OPENS WITH YOUR MESSAGE</div>
+    <div class="st" style="animation-delay:2.1s"><b>03</b>PRESS SEND. THE ORGANISER ADDS YOU TO THE BOARD</div>
+  </div>
+  <footer>NORTH SIDE PRESENTS · INSERT COIN</footer>
+</div>
+
+<script>
+// Put the organiser's WhatsApp number here in international format, e.g. '27821234567'.
+// Left empty, WhatsApp lets the player pick the organiser's chat themselves.
+const ADMIN_NUMBER='';
+
+const $=s=>document.querySelector(s);
+$('#title').innerHTML=[['NORTH',0],['SIDE',1]].map(([t,o],li)=>`<span class="ln ${o?'out':''}">${[...t].map((c,i)=>`<span class="ch" style="animation-delay:${.3+li*.35+i*.07}s">${c}</span>`).join('')}</span>`).join('');
+const words=['NORTH SIDE PRESENTS','ARCADE TOURNAMENT','WINNER STAYS ON','PLAY HARD'];
+const tk=words.map(w=>`<span>${w}</span><span>✦</span>`).join('');
+$('#tk').innerHTML=tk+tk+tk+tk;
+
+function read(){
+  const tag=$('#tag').value.trim(),bet=Math.round(+$('#bet').value||0);
+  return{tag,bet,ok:!!tag&&bet>=1};
+}
+function text(r){return `NORTH SIDE PRESENTS\nGamertag: ${r.tag}\nBet: R${r.bet}\nPlease add me to the tournament.`}
+function shake(el){el.classList.remove('bad');void el.offsetWidth;el.classList.add('bad')}
+let picFile=null;
+$('#pic').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const m=Math.min(im.width,im.height),c=document.createElement('canvas');c.width=c.height=400;c.getContext('2d').drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,400,400);$('#prev').src=c.toDataURL('image/jpeg',.85);$('#prev').hidden=false;$('#pbtn').firstChild.textContent='CHANGE PICTURE';c.toBlob(b=>{picFile=new File([b],'player.jpg',{type:'image/jpeg'})},'image/jpeg',.85)};im.src=r.result};r.readAsDataURL(f);e.target.value=''};
+function check(){
+  const r=read();
+  if(!r.tag){shake($('#tag'));$('#msg').textContent='ENTER YOUR GAMERTAG FIRST.';return null}
+  if(r.bet<1){shake($('#bet'));$('#msg').textContent='ENTER HOW MUCH YOU ARE BETTING IN RANDS.';return null}
+  return r;
+}
+$('#wa').addEventListener('click',e=>{
+  const r=check();
+  if(!r){e.preventDefault();return}
+  if(picFile&&navigator.canShare&&navigator.canShare({files:[picFile]})){e.preventDefault();navigator.share({files:[picFile],text:text(r)}).then(()=>{$('#msg').textContent='CHOOSE WHATSAPP, PICK THE ORGANISER, THEN PRESS SEND.'}).catch(()=>{$('#msg').textContent='SHARE CANCELLED. TAP SEND AGAIN.'});return}
+  const base=ADMIN_NUMBER?`https://wa.me/${ADMIN_NUMBER}`:'https://wa.me/';
+  $('#wa').href=`${base}?text=${encodeURIComponent(text(r))}`;setTimeout(()=>{if(picFile)$('#msg').textContent+=' ATTACH YOUR PICTURE IN THE CHAT TOO.'},0);
+  $('#msg').textContent=ADMIN_NUMBER?'OPENING WHATSAPP... PRESS SEND IN THE CHAT.':'OPENING WHATSAPP... CHOOSE THE ORGANISER\'S CHAT, THEN PRESS SEND.';
+});
+$('#cp').onclick=async()=>{
+  const r=check();if(!r)return;
+  const t=text(r);
+  try{await navigator.clipboard.writeText(t);$('#msg').textContent='COPIED. PASTE IT TO THE ORGANISER ON WHATSAPP.'}
+  catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');$('#msg').textContent='COPIED. PASTE IT TO THE ORGANISER ON WHATSAPP.'}catch(x){$('#msg').textContent=t}a.remove()}
+};
+</script>
+</body>
+</html>
